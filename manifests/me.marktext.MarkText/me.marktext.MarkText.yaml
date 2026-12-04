@@ -51,8 +51,8 @@ modules:
     sources:
       - type: git
         url: https://github.com/marktext/marktext.git
-        tag: v0.23.0
-        commit: 18fdc1eddc7d36d9b205180d058982f71f4f6373
+        tag: v0.24.0
+        commit: d6c5db07b1943e1a0ffcd03b3b0cbfc497642b83
         x-checker-data:
           type: git
           tag-pattern: ^v([\d.]+)$
