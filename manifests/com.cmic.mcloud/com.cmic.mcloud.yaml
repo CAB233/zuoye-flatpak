@@ -64,6 +64,12 @@ modules:
         url: https://yun.mcloud.139.com/mCloudPc/kylinV112/com.cmic.mcloud_1.1.2_amd64.deb
         sha256: 11c74e59cd2b43985d0bdf013ee553b1442c0f733748fe8673eba7bc54899485
         size: 166691680
+        x-checker-data:
+          type: json
+          url: https://nvfeed.zuoye.win/v1/pkg/mcloud-kylin.json
+          version-query: .version
+          url-query: '"https://yun.mcloud.139.com/mCloudPc/kylinV" + ($version |
+            gsub("\\."; "")) + "/com.cmic.mcloud_" + $version + "_amd64.deb"'
 
       - type: script
         dest-filename: apply_extra
