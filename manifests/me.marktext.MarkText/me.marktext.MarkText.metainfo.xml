@@ -56,8 +56,12 @@
     </screenshot>
   </screenshots>
   <releases>
-    <release version="0.23.0" date="2026-10-26">
+    <release version="0.24.0" date="2026-12-01">
+      <url type="details">https://github.com/marktext/marktext/releases/tag/v0.24.0</url>
       <description></description>
+    </release>
+    <release version="0.23.0" date="2026-10-26">
+      <description/>
     </release>
     <release version="0.22.0" date="2026-10-19">
       <description/>
