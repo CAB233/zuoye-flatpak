@@ -37,8 +37,8 @@ modules:
         dest-filename: comfyui.deb
         only-arches:
           - x86_64
-        url: https://dl.todesktop.com/241130tqe9q3y/versions/1.2.3/linux/deb/x64
-        sha256: 76f2f622944b56eb56e0b59ddb2172df6a917180f48d278fe5cd6d7699cdea52
+        url: https://dl.todesktop.com/241130tqe9q3y/versions/1.2.5/linux/deb/x64
+        sha256: f67a148645e2ca9108ffd9a5888d00af99b82ec0ae8d22ebde11df8fc469336c
         x-checker-data:
           type: json
           url: https://api.github.com/repos/Comfy-Org/Comfy-Desktop/releases/latest
