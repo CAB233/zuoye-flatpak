@@ -49,8 +49,8 @@ modules:
         dest-filename: piclist.deb
         only-arches:
           - x86_64
-        url: https://github.com/Kuingsmile/PicList/releases/download/v3.6.1/PicList-3.6.1-amd64.deb
-        sha256: bac87f3b4044ab63923baceaf71f3e86081baa2b88e729ab03778af1d9f4a38b
+        url: https://github.com/Kuingsmile/PicList/releases/download/v3.7.1/PicList-3.7.1-amd64.deb
+        sha256: 1c47f0b2ad946a0704a1db69efcf670549c69618e442291f99ed68be0cd60b12
         x-checker-data:
           type: json
           url: https://api.github.com/repos/Kuingsmile/PicList/releases/latest
