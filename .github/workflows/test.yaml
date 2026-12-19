@@ -70,3 +70,30 @@ jobs:
             --branch "$BRANCH" \
             --repo-path _repo \
             --run-linter="$RUN_LINTER"
+
+  check:
+    name: Build check
+    needs: [plan, test]
+    if: ${{ always() }}
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Verify build status
+        env:
+          PLAN_RESULT: ${{ needs.plan.result }}
+          TEST_RESULT: ${{ needs.test.result }}
+          BUILD_COUNT: ${{ needs.plan.outputs.count }}
+        run: |
+          echo "plan=${PLAN_RESULT}, test=${TEST_RESULT}, count=${BUILD_COUNT}"
+          if [ "$PLAN_RESULT" != "success" ]; then
+            echo "::error::Plan job did not succeed (result: ${PLAN_RESULT})"
+            exit 1
+          fi
+          if [ "$BUILD_COUNT" = "0" ] && [ "$TEST_RESULT" = "skipped" ]; then
+            echo "No apps changed; build check passed."
+            exit 0
+          fi
+          if [ "$TEST_RESULT" != "success" ]; then
+            echo "::error::Build jobs did not succeed (result: ${TEST_RESULT})"
+            exit 1
+          fi
+          echo "All build jobs succeeded."

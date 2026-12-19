@@ -66,3 +66,39 @@ jobs:
           GITHUB_TOKEN: ${{ steps.generate-token.outputs.token }}
         with:
           args: --update --never-fork --pr-labels upgrade ${{ env.MANIFESTS_DIR }}/${{ matrix.appid }}/${{ matrix.appid }}.yaml
+
+  enable-auto-merge:
+    needs: check-update
+    if: ${{ !cancelled() && (needs.check-update.result == 'success' || needs.check-update.result == 'failure') }}
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/create-github-app-token@v3.2.0
+        id: generate-token
+        with:
+          client-id: ${{ secrets.APP_CLIENT_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+
+      - name: Enable auto-merge for upgrade PRs
+        env:
+          GH_TOKEN: ${{ steps.generate-token.outputs.token }}
+        run: |
+          prs=$(gh pr list \
+            --repo "$GITHUB_REPOSITORY" \
+            --base stable \
+            --state open \
+            --label upgrade \
+            --json number,author,isDraft,isCrossRepository,autoMergeRequest \
+            --jq '.[]
+              | select(
+                  .isDraft == false
+                  and .isCrossRepository == false
+                  and .autoMergeRequest == null
+                  and (((.author.login // "") | ascii_downcase) as $login
+                       | $login == "yanamichan" or $login == "yanamichan[bot]" or $login == "app/yanamichan")
+                )
+              | .number')
+
+          for pr in $prs; do
+            echo "Enabling auto-merge (squash) for PR #${pr}"
+            gh pr merge "$pr" --repo "$GITHUB_REPOSITORY" --auto --squash
+          done
