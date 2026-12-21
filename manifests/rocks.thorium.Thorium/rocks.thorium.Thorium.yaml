@@ -107,8 +107,8 @@ modules:
       - /thorium/thorium_shell*
     sources:
       - type: file
-        url: https://github.com/gz83/thorium/releases/download/M158.0.8127.41/thorium-browser_158.0.8127.41_AVX2.deb
-        sha256: 35fafa2411200df6376b69f2ffaf357e2debf7261bf9a1cc29d599f6bc4277d1
+        url: https://github.com/gz83/thorium/releases/download/M159.0.8154.74/thorium-browser_159.0.8154.74_AVX2.deb
+        sha256: e1a6b7dcf8ce28b16a76fccce651b836744142e8215d9936390933fc1fbc3c33
         dest-filename: thorium.deb
         only-arches:
           - x86_64
